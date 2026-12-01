@@ -370,3 +370,7 @@ The initial ten-case data gate, provider connection and one-case source-selectio
 ### B10 preview follow-up - 24 November 2026
 
 `bounded-agent-v2` changes the brief search result: include kind and original Columns/Row lines for table chunks, capped at 400 characters; text keeps its first 200. This makes row candidates distinguishable without changing ranking or granting read/calculate access. The [C02 comparison](../verification/B10_COMPARISON.md) retains a v1 provider 504; v2 is verified offline only. Both versions retain original evidence and scope.
+
+## B11 verification follow-up — 24 November 2026
+
+The existing trust boundaries are exercised by [offline robustness scenarios](../verification/B11_ROBUSTNESS.md): retrieved source instructions remain untrusted content, tool schemas reject additional scope, and only scoped, retrieved and read source cells permit calculation. Synthetic corpus recipes identify globally missing evidence and scoped absence with a duplicate elsewhere. A separate Edge check confirms literal HTML rendering over the real local API. This adds verification fixtures/tests, not runtime layers or dependencies; live model behavior remains unmeasured.

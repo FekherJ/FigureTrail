@@ -69,3 +69,7 @@ Local B10 passes 88 tests and 34-file formatting; README/workflow scopes include
 ## Published B10 and local preview follow-up - 24 November 2026
 
 Commit d1434b1db9609998529617acd4c8490ac9af7f03 passed [CI run 45240820878](https://github.com/FekherJ/FigureTrail/actions/runs/45240820878), job 137924659753: 88 tests in 7.087 seconds; all steps successful. The subsequent preview correction has 89 passing offline tests and 34-file formatting; a hosted result for that change awaits user publication. Live C02 measurement is separate from credential-free CI.
+
+## Published preview and local B11 checks — 24 November 2026
+
+Commit d3d1c7edb2f6c5027af257ca2438744fe129a9c1 passed [CI run 45464954673](https://github.com/FekherJ/FigureTrail/actions/runs/45464954673), job 138697266600: 89 offline tests. Local B11 has 92 passing tests; README/workflow formatting scopes include the two new robustness scripts (36 files). The browser script is checked for formatting but runs only explicitly with temporary Playwright/installed Edge; CI retains one credential-free offline job. No hosted B11 run is claimed before user publication.

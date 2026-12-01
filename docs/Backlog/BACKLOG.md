@@ -6,7 +6,7 @@ This backlog implements the [architecture](../architecture/ARCHITECTURE.md). B01
 
 The target is a local application that retrieves cells from public reports, calculates a percentage change or ratio, and shows the result, formula and evidence. A hosted LLM, measured RAG and an API form the core. A bounded agent, guardrails and execution records extend the fixed workflow.
 
-**Current local status:** B01–B09 are complete within their documented scope; B10 is in progress: implementation and limited C01/C02 evidence verified; broader comparison pending. B09 verification recorded 74 passing offline tests and twelve browser checks on 10 November. B08 covers ten development positives and two negatives per variant; reserved-case evaluation remains required before release. B01–B09 tracking was verified on 12 November; B10 progress was synchronized on 23 November. Future Markdown edits do not automatically synchronize GitHub.
+**Current local status:** B01–B09 are complete within their documented scope; B10 implementation and limited C01/C02 evidence are verified; broader comparison remains pending. B11 is active: offline controls verified, live injection cases pending. B09 verification recorded 74 passing offline tests and twelve browser checks on 10 November. B08 covers ten development positives and two negatives per variant; reserved-case evaluation remains required before release. B01–B09 tracking was verified on 12 November; B10/B11 progress was synchronized and read back on 24 November. Future Markdown edits do not automatically synchronize GitHub.
 
 ## 1. GitHub tracking
 
@@ -15,10 +15,11 @@ Track work in the existing board and keep one issue in progress. Each Bxx sectio
 | Work items | Issue state | Board status |
 |---|---|---|
 | B01–B09 | Closed | Done |
-| B10 | Open | In progress |
-| B11–B13 | Open | Backlog |
+| B10 | Open | Ready |
+| B11 | Open | In progress |
+| B12–B13 | Open | Backlog |
 
-B08 and B09 issue checklists and evidence links were aligned with the verified implementation, both issues were closed as completed, and their cards were moved to Done on 12 November. B10 is now In progress; B11–B13 remain in Backlog. All thirteen issue/card identities were preserved. This was a one-time alignment; pushing Markdown does not automatically synchronize issue bodies or board fields.
+B08 and B09 issue checklists and evidence links were aligned with the verified implementation, both issues were closed as completed, and their cards were moved to Done on 12 November. On 24 November, B10 returns to Ready with its broader comparison pending, and B11 moves to In progress for offline robustness work. B12–B13 remain in Backlog. All thirteen issue/card identities were preserved. This was a one-time alignment; pushing Markdown does not automatically synchronize issue bodies or board fields.
 
 Record priority (`P0`/`P1`), milestone and estimated hours. Optional labels are `data`, `llm`, `rag`, `api`, `evals`, `agents`, `security`, `observability` and `docs`. These values are currently documented in issue descriptions; importing them did not create labels or GitHub milestones.
 
@@ -281,7 +282,7 @@ Objective: implement bounded model-selected tools and measure their contribution
 
 **Progress, 23 November 2026:** native loop, immutable scope, limits, shared validation, sanitized events, explicit API/CLI mode and 88 offline tests verified. [Evidence](../verification/B10_BOUNDED_AGENT.md) retains both C01 pairs: agent 504 then successful explicit follow-up; fixed succeeds twice. Fixed stays default. The final checklist item remains open: broader distinct-case comparison is incomplete and the full worst-case campaign exceeds the allowance. No reserved accuracy is reported. Changes await user commit/push; issue #10 stays open/In progress.
 
-**Follow-up, 24 November 2026:** published commit d1434b1 passes hosted CI (88 tests). The declared C02/C07/C10 pilots stopped after C02: fixed correct 2.89%, agent HTTP 504; C07/C10 were not attempted. [New evidence](../verification/B10_COMPARISON.md) retains the failure. Agent v2 previews original table headers/rows; the read boundary is unchanged and all 89 offline tests pass. V2 live impact and broader comparison remain unmeasured; the final B10 checklist item stays open. Local preview changes await the next user commit/push.
+**Follow-up, 24 November 2026:** published commit d1434b1 passes hosted CI (88 tests). The declared C02/C07/C10 pilots stopped after C02: fixed correct 2.89%, agent HTTP 504; C07/C10 were not attempted. [New evidence](../verification/B10_COMPARISON.md) retains the failure. Agent v2 previews original table headers/rows; the read boundary is unchanged and all 89 offline tests pass. V2 live impact and broader comparison remain unmeasured; the final B10 checklist item stays open. Preview commit d3d1c7e is published and passes hosted CI (89 tests). The broader B10 comparison remains pending; B11 offline work proceeds against the implemented agent controls.
 
 ### B11 — Test injections, permissions and impossible requests
 
@@ -289,8 +290,8 @@ Objective: implement bounded model-selected tools and measure their contribution
 
 Objective: test existing guardrails throughout the system rather than introducing them only at the end.
 
-- [ ] Prepare about ten robustness cases: hostile source instructions, out-of-scope access, unknown tools, invented cells, invalid formats, call limits and hostile HTML.
-- [ ] Add/review genuinely missing-evidence cases with identified corpus variants and duplicate checks.
+- [x] Prepare about ten robustness cases: hostile source instructions, out-of-scope access, unknown tools, invented cells, invalid formats, call limits and hostile HTML.
+- [x] Add/review genuinely missing-evidence cases with identified corpus variants and duplicate checks.
 - [ ] Exercise permission/error paths with simulated responses, then run a few live injection cases within budget.
 - [ ] Fix observed permission bypasses and document remaining limitations.
 
@@ -299,6 +300,8 @@ Objective: test existing guardrails throughout the system rather than introducin
 **Evidence:** attacks/cases, expected and observed outcomes, fixes and remaining work.
 
 **Design note:** model instructions do not replace code-enforced permissions.
+
+**Offline progress, 24 November 2026:** [B11 evidence](../verification/B11_ROBUSTNESS.md) maps ten scenarios to existing guards, three new integration tests and a separate real Edge check. A temporary synthetic corpus tests hostile source instructions and missing operands globally or only inside user scope, including duplicate copies. All 92 offline tests pass locally. Source/question/row-label HTML remains literal text in the real UI. No application permission bypass was observed; runtime code and production data are unchanged. SDK responses are scripted; no live injection resistance or reserved accuracy is claimed. The last two tasks remain open pending bounded live trials and final review. B10's broader comparison remains pending; B11's offline work uses its implemented controls. Local changes await user publication.
 
 ### B12 — Make executions inspectable and versioned
 
@@ -351,4 +354,4 @@ Objective: release a reproducible version with measured results and documented t
 
 Exclude arbitrary PDF/OCR ingestion, user-supplied URL downloads, slow local models, fine-tuning, multi-agent systems, multiple providers, SSO, distributed cloud deployment, full dashboards and systematic LLM judging from this cycle.
 
-Add an extension only to address an observed weakness, and replace another task within the available allowance. The active item is **B10**: agent implementation is verified; broader development comparison remains pending. B09's evidence interface is complete locally. B08's scoped development comparison is complete; wider/held-out evaluation remains required before release. The credential-free CI workflow is implemented and validated in an isolated local Ubuntu checkout; GitHub-hosted success, deliberate test-failure propagation and restored-green acceptance are all verified; see [CI verification](../verification/CI_WORKFLOW.md).
+Add an extension only to address an observed weakness, and replace another task within the available allowance. The active item is **B11**: offline robustness controls are verified; live injection trials remain pending. B10 implementation is verified, while its broader development comparison stays open/Ready. B09's evidence interface is complete locally. B08's scoped development comparison is complete; wider/held-out evaluation remains required before release. The credential-free CI workflow is implemented and validated in an isolated local Ubuntu checkout; GitHub-hosted success, deliberate test-failure propagation and restored-green acceptance are all verified; see [CI verification](../verification/CI_WORKFLOW.md).

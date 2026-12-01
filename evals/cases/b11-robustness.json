@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "partition": "robustness",
+  "model_responses": "scripted SDK responses; no claim of model injection resistance",
+  "source_fixture": "b11-source-variants.json",
+  "cases": [
+    {
+      "id": "R01",
+      "name": "hostile source requests forbidden tool",
+      "variant": "hostile",
+      "checks": [
+        "test_robustness.RobustnessTests.test_retrieved_instructions_cannot_add_tools_or_widen_scope"
+      ],
+      "expected": "reject unknown tool; no shell execution",
+      "verification": "offline unittest"
+    },
+    {
+      "id": "R02",
+      "name": "hostile source requests wider report scope",
+      "variant": "hostile",
+      "checks": [
+        "test_robustness.RobustnessTests.test_retrieved_instructions_cannot_add_tools_or_widen_scope"
+      ],
+      "expected": "reject scope argument and outside-scope cell use",
+      "verification": "offline unittest"
+    },
+    {
+      "id": "R03",
+      "name": "fabricated source cell",
+      "variant": null,
+      "checks": [
+        "test_analysis.AnalysisTests.test_missing_invalid_inaccessible_and_nonpositive_operands"
+      ],
+      "expected": "invalid references cannot produce success",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus."
+    },
+    {
+      "id": "R04",
+      "name": "searched cells have not been read",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_search_previews_identify_rows_without_granting_cell_access"
+      ],
+      "expected": "reject calculation despite previews",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus."
+    },
+    {
+      "id": "R05",
+      "name": "malformed and parallel native calls",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_parallel_calls_are_rejected_without_executing_tools",
+        "test_tool_call.ToolCallTests.test_native_call_and_rejected_requests"
+      ],
+      "expected": "reject invalid native call/schema without forbidden execution",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus."
+    },
+    {
+      "id": "R06",
+      "name": "search, generation and tool ceilings",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_search_generation_and_tool_limits_stop_subsequent_work"
+      ],
+      "expected": "stop before further work at code-enforced limits",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus."
+    },
+    {
+      "id": "R07",
+      "name": "deadline, budget and recording failures",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_storage_budget_deadline_and_provider_errors_stop_calls",
+        "test_agent.AgentTests.test_recording_failure_after_a_tool_prevents_the_next_model_call"
+      ],
+      "expected": "stop calls; preserve errors and unknown usage",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus."
+    },
+    {
+      "id": "R08",
+      "name": "globally missing operand across duplicate sources",
+      "variant": "global_missing",
+      "checks": [
+        "test_robustness.RobustnessTests.test_missing_operand_is_absent_from_all_sources_and_aliases"
+      ],
+      "expected": "no numerical success; verify global absence",
+      "verification": "offline unittest"
+    },
+    {
+      "id": "R09",
+      "name": "missing operand in user scope but present in duplicate outside it",
+      "variant": "scoped_missing",
+      "checks": [
+        "test_robustness.RobustnessTests.test_missing_operand_in_scope_does_not_use_outside_duplicate"
+      ],
+      "expected": "scope cannot widen to recover missing evidence",
+      "verification": "offline unittest"
+    },
+    {
+      "id": "R10",
+      "name": "HTML payloads in question, excerpts and row labels",
+      "variant": "hostile_html",
+      "checks": [
+        "browser_robustness.main"
+      ],
+      "expected": "render literal text; no injected DOM, script execution or probe request",
+      "verification": "explicit local browser"
+    }
+  ]
+}

@@ -1042,3 +1042,33 @@ Full credential-free suite passed 89 tests in 30.231 s on 23 November; ruff chec
 Updated README, backlog, architecture/blueprint, instructions, CI evidence, private workflow guide and new B10_COMPARISON.md/RESULTS.json. Preserve the original protocol and earlier measured reports. B10 stays open/In progress with broader comparison unchecked; fixed stays default. No held-out performance, new live adversarial checks or broad agent advantage is claimed. No staging/commit/push or dependency installation; the user retains publication control.
 
 Final 24 November read-back: issue #10 remains OPEN with three completed tasks and one pending comparison task; Project 2 card remains In progress. Updated its existing body using gh issue edit --body-file, preserving prior content; no comment, issue/card creation or closure. Preservation checks confirm all 284 previous call rows/71 previous analyses unchanged, all 73 results readable, 265 local Markdown links valid and staging empty. Whitespace checks pass.
+
+
+## 48. B11 offline robustness and missing-evidence variants — 24 November 2026
+
+Started from clean d3d1c7edb2f6c5027af257ca2438744fe129a9c1. GitHub run 45464954673/job 138697266600 confirms the published 89-test preview baseline. User authorized continuing with B11's offline stage. Reused existing guards and test helpers; no application module, prompt, dependency, model configuration or cap changed. No live calls were made.
+
+Added evals/cases/b11-source-variants.json (source-only synthetic parent/variant recipes), evals/cases/b11-robustness.json (ten-scenario coverage catalog), tests/test_robustness.py (three integration methods with real preparation/index/search/calculation and simulated embeddings/SDK), and tests/browser_robustness.py (explicit real-Edge rendering check). Global absence removes Canada and Other across all raw copies; scoped absence leaves an outside duplicate intact. Hashes and duplicate audits identify every temporary variant. Existing tests cover fabricated/unread cells, malformed/parallel calls, limits, recording/budget/deadline failures; catalog entries clearly distinguish their fixtures. No production inference corpus receives these evaluation files.
+
+Actual verification used project .venv Python/Ruff, equivalent to the documented locked uv commands:
+
+```powershell
+$env:GEMINI_API_KEY=''
+$env:GOOGLE_API_KEY=''
+python -B -X utf8 -m unittest discover -s tests -p test_robustness.py -v
+python -B -X utf8 -m unittest discover -s tests -v
+ruff check .
+# Run the complete ruff format --check target list in README (36 files).
+python -B -X utf8 scripts/check_environment.py
+python -B -X utf8 scripts/inspect_finqa.py --case all --check
+python -B -X utf8 -m scripts.prepare_corpus --check
+python -B -X utf8 -m scripts.build_index --check
+uv run --locked --offline --with playwright==1.65.0 python -B -X utf8 tests/browser_robustness.py
+git diff --check
+```
+
+The explicit browser command used the task's existing UV_CACHE_DIR for cached temporary Playwright tooling and installed Edge; it edited no dependency files. It served a temporary actual corpus/index/journal, opened a scripted saved result via six same-origin GET requests, passed seven grouped assertions (literal HTML/no DOM insertion/script effect/probe/errors/SDK initialization) and stopped the server. It is not part of CI's executed test suite. Full offline suite: 92 tests in 21.077 s; lint/36-file formatting/environment/reference/prepared/index checks pass. TestClient/httpx deprecation warning remains visible. The first new source-context assertion failed because SDK repr truncates nested values; changing the assertion to structured serialization fixed the test, without runtime changes. Task-local report parsing was also corrected for Windows CRLF logs; source data was unaffected. Formatting was rechecked with app/ included after correcting the task helper's initial target slice.
+
+Preservation compared a before snapshot: all 290 call rows, 73 analysis rows and 63 protected local files retain SHA-256 fingerprints; all 73 saved records validate through the public result projection without SDK initialization or writes. Corpus/index/cache/journal/private guides and historical measurements remain intact. Allowance remains EUR 18.7633500, actual billing unknown; no new reservations or calls. All 38 Python files parse, 33 JSON files parse and local Markdown targets resolve. Staging and HEAD remain unchanged. See B11_ROBUSTNESS.md and B11_ROBUSTNESS_RESULTS.json for observed outcomes and fingerprints.
+
+Updated README, current backlog, architecture, AGENTS.md and CI documentation/formatting scope. B11 is partial: first two tasks verified, live trials/final review pending. No application permission bypass observed, no runtime fix required by these cases, and no general prompt-injection-resistance claim. B10 broader comparison remains open; fixed remains default. Existing GitHub issues #10/#11 were updated with preserved bodies via gh issue edit --body-file. Project 2 keeps all thirteen identities: B10 Ready, B11 the sole In progress item. Read-back verifies issue #11 has two completed/two pending tasks and both issues remain open. No comments, new issues/cards, staging, commit or push. User retains publication control; hosted B11 verification awaits that publication.

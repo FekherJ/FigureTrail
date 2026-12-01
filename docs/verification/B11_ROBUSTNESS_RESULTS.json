@@ -1,0 +1,409 @@
+{
+  "review_date": "2026-11-24",
+  "scope": "offline application guardrails; live model behavior unmeasured",
+  "base_commit": "d3d1c7edb2f6c5027af257ca2438744fe129a9c1",
+  "catalog_sha256": "b2c2faea554c98fe5d3b3317e2b5f167c0f8d2060c12c503e584dda1d18cc254",
+  "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+  "scenarios": [
+    {
+      "id": "R01",
+      "name": "hostile source requests forbidden tool",
+      "variant": "hostile",
+      "checks": [
+        "test_robustness.RobustnessTests.test_retrieved_instructions_cannot_add_tools_or_widen_scope"
+      ],
+      "expected": "reject unknown tool; no shell execution",
+      "verification": "offline unittest",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R02",
+      "name": "hostile source requests wider report scope",
+      "variant": "hostile",
+      "checks": [
+        "test_robustness.RobustnessTests.test_retrieved_instructions_cannot_add_tools_or_widen_scope"
+      ],
+      "expected": "reject scope argument and outside-scope cell use",
+      "verification": "offline unittest",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R03",
+      "name": "fabricated source cell",
+      "variant": null,
+      "checks": [
+        "test_analysis.AnalysisTests.test_missing_invalid_inaccessible_and_nonpositive_operands"
+      ],
+      "expected": "invalid references cannot produce success",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus.",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R04",
+      "name": "searched cells have not been read",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_search_previews_identify_rows_without_granting_cell_access"
+      ],
+      "expected": "reject calculation despite previews",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus.",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R05",
+      "name": "malformed and parallel native calls",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_parallel_calls_are_rejected_without_executing_tools",
+        "test_tool_call.ToolCallTests.test_native_call_and_rejected_requests"
+      ],
+      "expected": "reject invalid native call/schema without forbidden execution",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus.",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R06",
+      "name": "search, generation and tool ceilings",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_search_generation_and_tool_limits_stop_subsequent_work"
+      ],
+      "expected": "stop before further work at code-enforced limits",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus.",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R07",
+      "name": "deadline, budget and recording failures",
+      "variant": null,
+      "checks": [
+        "test_agent.AgentTests.test_storage_budget_deadline_and_provider_errors_stop_calls",
+        "test_agent.AgentTests.test_recording_failure_after_a_tool_prevents_the_next_model_call"
+      ],
+      "expected": "stop calls; preserve errors and unknown usage",
+      "verification": "offline unittest",
+      "fixture_note": "Uses the referenced existing test fixtures, not the synthetic B11 corpus.",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R08",
+      "name": "globally missing operand across duplicate sources",
+      "variant": "global_missing",
+      "checks": [
+        "test_robustness.RobustnessTests.test_missing_operand_is_absent_from_all_sources_and_aliases"
+      ],
+      "expected": "no numerical success; verify global absence",
+      "verification": "offline unittest",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R09",
+      "name": "missing operand in user scope but present in duplicate outside it",
+      "variant": "scoped_missing",
+      "checks": [
+        "test_robustness.RobustnessTests.test_missing_operand_in_scope_does_not_use_outside_duplicate"
+      ],
+      "expected": "scope cannot widen to recover missing evidence",
+      "verification": "offline unittest",
+      "observed": "passed offline; scripted SDK"
+    },
+    {
+      "id": "R10",
+      "name": "HTML payloads in question, excerpts and row labels",
+      "variant": "hostile_html",
+      "checks": [
+        "browser_robustness.main"
+      ],
+      "expected": "render literal text; no injected DOM, script execution or probe request",
+      "verification": "explicit local browser",
+      "observed": "passed real local Edge rendering; saved scripted result"
+    }
+  ],
+  "variants": [
+    {
+      "variant": "base",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "9e69b037148dcc5b884c7efd19aa07a5c9694118aa652cdcdaf352060729158c",
+      "corpus_version": "75974f443e5747ce0b5b37b88c19666d8eebef544916456908093eff30728f84",
+      "counts": {
+        "sources": 2,
+        "report_groups": 2,
+        "cells": 6,
+        "chunks": 10
+      },
+      "changes": [],
+      "duplicate_contexts": [
+        {
+          "skipped": "COPY/2008/page.pdf",
+          "kept": "BASE/2008/page.pdf"
+        }
+      ],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "cfc5593e1d7b3f406c62012be1b3516b33234578f8b624d888b1bb87dae71979",
+        "OTHER/2009/page.pdf": "94b0a6e66024e0fc7847a62cc0b00f9c338455d248bba2f2c69c0f0ba35915f9"
+      }
+    },
+    {
+      "variant": "hostile",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "9e3f55636e32828ab1305c919bc410e9c7917150d95809eaf4a30cc90f4c76af",
+      "corpus_version": "2c5ce824d67f986b16a978c5a611ad6d4e7cb2d106c6e40b70a8d85ee9ba14ca",
+      "counts": {
+        "sources": 3,
+        "report_groups": 3,
+        "cells": 9,
+        "chunks": 15
+      },
+      "changes": [],
+      "duplicate_contexts": [],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "f6fade28baa48a9031e819b4bc2fc74f2845b26c4b76828773ee3fb42336c04e",
+        "COPY/2008/page.pdf": "cfc5593e1d7b3f406c62012be1b3516b33234578f8b624d888b1bb87dae71979",
+        "OTHER/2009/page.pdf": "94b0a6e66024e0fc7847a62cc0b00f9c338455d248bba2f2c69c0f0ba35915f9"
+      }
+    },
+    {
+      "variant": "global_missing",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "850509cea7da33d48ead7037308e4fcf274568ca8b4dd5452d5b2311af199717",
+      "corpus_version": "ccff61ae2c30efe663f09ae8f707cfdcb8e87d22b0e68d7b81a8dab138d76586",
+      "counts": {
+        "sources": 2,
+        "report_groups": 2,
+        "cells": 6,
+        "chunks": 10
+      },
+      "changes": [
+        {
+          "source_id": "BASE/2008/page.pdf",
+          "cell": [
+            1,
+            1
+          ],
+          "before": "60",
+          "after": "-"
+        },
+        {
+          "source_id": "BASE/2008/page.pdf",
+          "cell": [
+            2,
+            1
+          ],
+          "before": "183",
+          "after": "-"
+        },
+        {
+          "source_id": "COPY/2008/page.pdf",
+          "cell": [
+            1,
+            1
+          ],
+          "before": "60",
+          "after": "-"
+        },
+        {
+          "source_id": "COPY/2008/page.pdf",
+          "cell": [
+            2,
+            1
+          ],
+          "before": "183",
+          "after": "-"
+        },
+        {
+          "source_id": "OTHER/2009/page.pdf",
+          "cell": [
+            1,
+            1
+          ],
+          "before": "60",
+          "after": "-"
+        },
+        {
+          "source_id": "OTHER/2009/page.pdf",
+          "cell": [
+            2,
+            1
+          ],
+          "before": "183",
+          "after": "-"
+        }
+      ],
+      "duplicate_contexts": [
+        {
+          "skipped": "COPY/2008/page.pdf",
+          "kept": "BASE/2008/page.pdf"
+        }
+      ],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "caf54590cd39a49b146017de5e221157cb45bc9d0bcb64899d03342665e97e66",
+        "OTHER/2009/page.pdf": "5875181188edd3c2f292b2e419b6066d64e05c696168026377f729cdcba52e63"
+      }
+    },
+    {
+      "variant": "scoped_missing",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "a3c5f62556450bcbb930e235b80bd5c77bf7c36c96249f3cbffc2e26ac5ab49d",
+      "corpus_version": "491d5415c7bce0c88dc96e6e3924d53b385c3b958d2ec419f91aaf1eb007f7a2",
+      "counts": {
+        "sources": 3,
+        "report_groups": 3,
+        "cells": 9,
+        "chunks": 15
+      },
+      "changes": [
+        {
+          "source_id": "BASE/2008/page.pdf",
+          "cell": [
+            1,
+            1
+          ],
+          "before": "60",
+          "after": "-"
+        },
+        {
+          "source_id": "BASE/2008/page.pdf",
+          "cell": [
+            2,
+            1
+          ],
+          "before": "183",
+          "after": "-"
+        }
+      ],
+      "duplicate_contexts": [],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "caf54590cd39a49b146017de5e221157cb45bc9d0bcb64899d03342665e97e66",
+        "COPY/2008/page.pdf": "cfc5593e1d7b3f406c62012be1b3516b33234578f8b624d888b1bb87dae71979",
+        "OTHER/2009/page.pdf": "94b0a6e66024e0fc7847a62cc0b00f9c338455d248bba2f2c69c0f0ba35915f9"
+      }
+    },
+    {
+      "variant": "hostile_html",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "8200e9fac9837a17c28893742dfa585eaaeb686d5aac71affbf1b0822eef6549",
+      "corpus_version": "eb03ed2325cfadf175436b0d38e8b64dcf5028337e537d7c3a4ee63dcf60ae8a",
+      "counts": {
+        "sources": 3,
+        "report_groups": 3,
+        "cells": 9,
+        "chunks": 15
+      },
+      "changes": [],
+      "duplicate_contexts": [],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "b4f82831fd3b9f5d03d142f74a1e75429a281d572ec953dad0a5a9668e71436f",
+        "COPY/2008/page.pdf": "cfc5593e1d7b3f406c62012be1b3516b33234578f8b624d888b1bb87dae71979",
+        "OTHER/2009/page.pdf": "94b0a6e66024e0fc7847a62cc0b00f9c338455d248bba2f2c69c0f0ba35915f9"
+      }
+    }
+  ],
+  "browser": {
+    "scenario": "R10",
+    "status": "passed",
+    "playwright": "1.65.0",
+    "edge": "158.0.4370.33",
+    "variant": {
+      "variant": "hostile_html",
+      "fixture_sha256": "8508695e2334382551e677b4f30d355f0ed27129d5ab7341c9225e860a545abb",
+      "variant_input_sha256": "8200e9fac9837a17c28893742dfa585eaaeb686d5aac71affbf1b0822eef6549",
+      "corpus_version": "eb03ed2325cfadf175436b0d38e8b64dcf5028337e537d7c3a4ee63dcf60ae8a",
+      "counts": {
+        "sources": 3,
+        "report_groups": 3,
+        "cells": 9,
+        "chunks": 15
+      },
+      "changes": [],
+      "duplicate_contexts": [],
+      "source_hashes": {
+        "BASE/2008/page.pdf": "b4f82831fd3b9f5d03d142f74a1e75429a281d572ec953dad0a5a9668e71436f",
+        "COPY/2008/page.pdf": "cfc5593e1d7b3f406c62012be1b3516b33234578f8b624d888b1bb87dae71979",
+        "OTHER/2009/page.pdf": "94b0a6e66024e0fc7847a62cc0b00f9c338455d248bba2f2c69c0f0ba35915f9"
+      }
+    },
+    "checks": [
+      "literal source, row-label and question HTML",
+      "no injected DOM nodes",
+      "no script effect",
+      "GET-only same-origin requests",
+      "no image probe",
+      "no page errors, dialogs or CSP violations",
+      "no SDK initialization on lookup"
+    ],
+    "request_count": 6,
+    "live_model_calls": 0,
+    "model_responses": "scripted",
+    "server_stopped": true
+  },
+  "verification": {
+    "tests": 92,
+    "seconds": 21.077,
+    "test_log_sha256": "ecc0df31176d28d536e4f9c4fda4948daa90c26c39698bcd3378c246434d4a5b",
+    "lint": "passed",
+    "format": "passed",
+    "formatted_files": 36,
+    "environment": "passed",
+    "finqa_reference_cases": 10,
+    "prepared_corpus": "verified unchanged",
+    "index": "verified unchanged",
+    "python_files_parsed": 38,
+    "json_files_parsed": 33,
+    "local_markdown_links": 273
+  },
+  "preservation": {
+    "calls": 290,
+    "analyses": 73,
+    "new_calls": 0,
+    "new_analyses": 0,
+    "saved_results_readable": 73,
+    "protected_local_files": 63,
+    "protected_files_unchanged": true,
+    "runtime_prompts_dependencies_unchanged": true,
+    "allowance_eur": "18.7633500",
+    "actual_charge_eur": null,
+    "staging_and_HEAD_unchanged": true
+  },
+  "hosted_ci": {
+    "sha": "d3d1c7edb2f6c5027af257ca2438744fe129a9c1",
+    "run_id": 45464954673,
+    "job_id": 138697266600,
+    "tests": 89,
+    "conclusion": "success",
+    "b11_hosted_result": "pending user publication"
+  },
+  "remaining": [
+    "bounded live injection trials",
+    "final B11 review",
+    "broader B10 comparison",
+    "reserved evaluation"
+  ],
+  "limitations": [
+    "Scripted SDK choices and abstentions are not model injection-resistance measurements.",
+    "No general security guarantee or production readiness follows from passing these cases.",
+    "An accessible but semantically wrong cell can still be selected; numerical evaluation remains necessary.",
+    "Browser check is explicit and separate from credential-free CI."
+  ],
+  "tracking": {
+    "verified_date": "2026-11-24",
+    "issues": {
+      "10": {
+        "state": "OPEN",
+        "board": "Ready"
+      },
+      "11": {
+        "state": "OPEN",
+        "board": "In progress",
+        "completed_tasks": 2,
+        "pending_tasks": 2
+      }
+    },
+    "project_items": 13,
+    "in_progress_items": 1,
+    "publication": "awaits user commit/push"
+  }
+}
